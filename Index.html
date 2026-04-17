@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Game Ular Tangga</title>
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        background: #f0f0f0;
+    }
+    h1 {
+        margin-top: 20px;
+    }
+    #board {
+        width: 320px;
+        height: 320px;
+        margin: 20px auto;
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        border: 3px solid black;
+    }
+    .cell {
+        border: 1px solid #ccc;
+        font-size: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+    .player {
+        width: 15px;
+        height: 15px;
+        background: red;
+        border-radius: 50%;
+        position: absolute;
+        bottom: 2px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h1>Game Ular Tangga 🎲</h1>
+<button onclick="rollDice()">Lempar Dadu</button>
+<p id="info">Posisi: 1</p>
+
+<div id="board"></div>
+
+<script>
+let board = document.getElementById("board");
+let playerPos = 1;
+
+// buat papan 1–100
+for (let i = 100; i >= 1; i--) {
+    let cell = document.createElement("div");
+    cell.classList.add("cell");
+    cell.id = "cell-" + i;
+    cell.innerText = i;
+    board.appendChild(cell);
+}
+
+// ular & tangga
+let snakes = {
+    99: 54,
+    70: 55,
+    52: 42,
+    25: 2
+};
+
+let ladders = {
+    6: 25,
+    11: 40,
+    60: 85,
+    46: 90
+};
+
+// buat player
+let player = document.createElement("div");
+player.classList.add("player");
+document.getElementById("cell-1").appendChild(player);
+
+function rollDice() {
+    let dice = Math.floor(Math.random() * 6) + 1;
+    playerPos += dice;
+
+    if (playerPos > 100) playerPos = 100;
+
+    // cek ular
+    if (snakes[playerPos]) {
+        alert("Digigit ular! 🐍");
+        playerPos = snakes[playerPos];
+    }
+
+    // cek tangga
+    if (ladders[playerPos]) {
+        alert("Naik tangga! 🪜");
+        playerPos = ladders[playerPos];
+    }
+
+    movePlayer();
+    document.getElementById("info").innerText = "Dadu: " + dice + " | Posisi: " + playerPos;
+
+    if (playerPos === 100) {
+        alert("Menang! 🎉");
+    }
+}
+
+function movePlayer() {
+    document.querySelectorAll(".player").forEach(e => e.remove());
+    document.getElementById("cell-" + playerPos).appendChild(player);
+}
+</script>
+
+</body>
+  </html>
